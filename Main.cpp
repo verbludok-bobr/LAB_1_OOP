@@ -1,41 +1,80 @@
 #include <iostream>
 #include "Praice.h"
 #include <fstream> 
+#include <stdio.h>
 
 using namespace std;
 
 int main() 
 {
-    ifstream in("Prices.txt");  
-    if (!in)  // перевіряю чи довбаний файл взагалі відкрився
-    {
-        cout << "Error opening file!" << endl;
+    setlocale(LC_ALL, "Ukrainian");
+
+    price total = {0, 0};
+    int h, k, n;
+
+    FILE *file;
+    int err = fopen_s(&file, "Prices.txt", "r");
+
+    if (err != 0)
+     {
+        cout << "ERROR Cannot open file" << endl;
         return 0;
     }
 
-    price total ={0, 0}; // створюю фігню для загальної суми
-    int hrn, kop, kolwo;
+    char line[100];
 
-    while (in >> hrn >> kop >> kolwo) // туто зчитую файл
+    while (fgets(line, sizeof(line), file))
     {
-        if (hrn < 0 || kop < 0 || kolwo < 0) // перевіряю чи не від'ємні числа
+        int h, k, n;
+        char extra;
+
+        int r = sscanf(line, "%d %d %d %c", &h, &k, &n, &extra);
+
+        if (r != 3)
         {
-            cout << "Invalid data in file!" << endl;
-            continue;
+            printf("ERROR: incorrect data -> %s\n", line);
+            fclose(file);
+            return 0;
         }
-        price item;
-        item.hrn = hrn;
-        item.kop = kop;
-        price multiplay = Multiply(item, kolwo);
-        total = add(total, multiplay);
+
+        if (n <= 0)
+        {
+            printf("ERROR: quantity must be > 0\n");
+            fclose(file);
+            return 0;
+        }
+
+        price a;
+        a.hrn = h;
+        a.kop = k;
+        a.kolwo = n;
+
+        price sum = pomno(a);
+        total = add(total, sum);
     }
-    cout << "Total price before rounding: ";
+
+/*
+    while (fscanf_s (file, "%d %hi %d", &h, &k, &n) == 3)
+    {
+        price a;
+        a.hrn = h;
+        a.kop = k;
+        a.kolwo = n;
+        price sum = pomno(a);
+
+        total = add(total, sum); 
+    }
+*/
+
+
+   
+    printf ("Total: ");
     print(total);
-
-    price roundedTotal = round(total); // округляю ціну
-
-    cout<< "Total price after rounding: ";
-    print(roundedTotal);
     
-    in.close();
+    printf ("To pay: ");
+    print(round(total));
+    
+
+    fclose(file);
+    return 0;
 }

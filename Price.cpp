@@ -1,37 +1,35 @@
 #include "Praice.h"
 #include <iostream>
 #include <stdio.h>
+
 using namespace std;
 
-price scoroch(price a) 
+void price::scoroch() 
 {
-    a.hrn += a.kop / 100;
-    a.kop %= 100;
-    return a;
+    hrn += kop / 100;
+    kop %= 100;
 }
-price round(price a) 
+void price::round() 
 {
-    int ost = a.kop % 10;
+    int ost = kop % 10;
     if (ost >= 5)
-        a.kop += 10 - ost;
+        kop += 10 - ost;
     else
-        a.kop -= ost;
-    return scoroch(a);
+        kop -= ost;
+    scoroch();
 }
 
-
-
-price add(price a, price b)
+void price::add(price b)
 {
-    a.hrn += b.hrn;
-    a.kop += b.kop;
-    return scoroch(a);
+    hrn += b.hrn;
+    kop += b.kop;
+    scoroch();
 }
-price pomno(price a) // помонжив ціни на ціле число
+void price::pomno(int n) 
 {
-    a.hrn *= a.kolwo;
-    a.kop *= a.kolwo;
-    return scoroch(a);
+    hrn *= n;
+    kop *= n;
+    scoroch();
 }
 void print(price a)
 {

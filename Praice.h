@@ -1,13 +1,14 @@
 #pragma once
+#include <iostream>
+
 struct price
 {
     int hrn;
     short int kop;
-    int kolwo;
-};
 
-price scoroch(price a);
-price add(price a, price b);
-price pomno(price a);
-void print(price a);
-price round(price a);
+    void scoroch();
+    void round();
+    void add(price b);
+    void pomno(int n);
+    void print();
+};

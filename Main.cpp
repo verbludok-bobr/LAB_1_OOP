@@ -47,12 +47,10 @@ int main()
         price a;
         a.hrn = h;
         a.kop = k;
-        a.kolwo = n;
 
-        price sum = pomno(a);
-        total = add(total, sum);
+        a.pomno(n);
+        total.add(a);
     }
-
 /*
     while (fscanf_s (file, "%d %hi %d", &h, &k, &n) == 3)
     {
@@ -64,16 +62,13 @@ int main()
 
         total = add(total, sum); 
     }
-*/
-
-
-   
+*/   
     printf ("Total: ");
-    print(total);
-    
+    total.print();
+
     printf ("To pay: ");
-    print(round(total));
-    
+    total.round();
+    total.print();
 
     fclose(file);
     return 0;
